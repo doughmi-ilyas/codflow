@@ -2,7 +2,7 @@
 
 **Live demo: <https://codflow-web.dockhosting.cloud/fr/login>** (hosted on DockHosting)
 
-There is no sign-up page, so use the demo account. Shop `atlas-shop`, email `owner@atlas-shop.test`, password `demo-password` (role: owner). Other roles on the same shop: `manager@`, `agent@`, `courier@atlas-shop.test`, same password. It is a shared demo: please do not enter real data, and expect the first request after a pause to be slow.
+There is no sign-up page, so use the demo account. Shop `atlas-shop`, email `owner@atlas-shop.test`, password `demo-password` (role: owner). Other roles on the same shop: `manager@atlas-shop.test`, `agent@atlas-shop.test`, `courier@atlas-shop.test`, same password. It is a shared demo: please do not enter real data, and expect the first request after a pause to be slow.
 
 Multi-tenant **cash-on-delivery (COD) order management**: a NestJS + PostgreSQL API and a Next.js web app in French, English and Arabic (right-to-left).
 
@@ -45,7 +45,7 @@ cd api && npm ci
 DATABASE_URL=postgres://codflow:codflow@localhost:5432/codflow JWT_SECRET=$JWT_SECRET npm run seed
 ```
 
-Then open <http://localhost:3000>: shop `atlas-shop`, user `owner@atlas-shop.test`, password `demo-password` (also `manager@`, `agent@`, `courier@` with the same shop). Without Docker: `cd api && npm run dev` and `cd web && API_URL=http://localhost:3001 npm run dev`. Configuration is listed in `api/.env.example`. The compose file exposes no database port, so to seed from your machine add `ports: ["5432:5432"]` to the `db` service.
+Then open <http://localhost:3000>: shop `atlas-shop`, user `owner@atlas-shop.test`, password `demo-password` (also `manager@atlas-shop.test`, `agent@atlas-shop.test`, `courier@atlas-shop.test`, same password). Without Docker: `cd api && npm run dev` and `cd web && API_URL=http://localhost:3001 npm run dev`. Configuration is listed in `api/.env.example`. The compose file exposes no database port, so to seed from your machine add `ports: ["5432:5432"]` to the `db` service.
 
 Deploying on DockHosting (managed PostgreSQL, one project per folder): see [docs/deploy-dockhosting.md](docs/deploy-dockhosting.md).
 
